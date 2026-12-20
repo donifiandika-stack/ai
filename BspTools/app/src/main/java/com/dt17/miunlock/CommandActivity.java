@@ -78,7 +78,7 @@ public class CommandActivity extends Activity {
         ArrayAdapter<String> modes = new ArrayAdapter<String>(this,
             android.R.layout.simple_spinner_dropdown_item, new String[]{"Fastboot CMD", "ADB CMD"});
         spMode.setAdapter(modes);
-        registerReceiver(usbReceiver, new IntentFilter(ACTION_USB_PERMISSION));
+        UsbReceiverCompat.register(this, usbReceiver, new IntentFilter(ACTION_USB_PERMISSION));
 
         findViewById(R.id.btnPickCommandImage).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -161,8 +161,8 @@ public class CommandActivity extends Activity {
             pendingMode = mode;
             pendingCommand = command;
             int flags = Build.VERSION.SDK_INT >= 31 ? 33554432 : 0;
-            PendingIntent permission = PendingIntent.getBroadcast(this, mode,
-                new Intent(ACTION_USB_PERMISSION), flags);
+            Intent permissionIntent = new Intent(ACTION_USB_PERMISSION).setPackage(getPackageName());
+            PendingIntent permission = PendingIntent.getBroadcast(this, mode, permissionIntent, flags);
             usbManager.requestPermission(device, permission);
         }
     }

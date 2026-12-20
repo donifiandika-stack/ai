@@ -83,7 +83,7 @@ public class RecoveryInstallerActivity extends Activity {
             new String[]{"Manual slot A", "Manual slot B", "Auto detect slot", "Slot bersama"});
         spBootSlot.setAdapter(slots);
 
-        registerReceiver(usbReceiver, new IntentFilter(ACTION_USB_PERMISSION));
+        UsbReceiverCompat.register(this, usbReceiver, new IntentFilter(ACTION_USB_PERMISSION));
 
         findViewById(R.id.btnPickBootImage).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -169,8 +169,8 @@ public class RecoveryInstallerActivity extends Activity {
         if (!usbManager.hasPermission(device)) {
             pendingFlash = action;
             int flags = Build.VERSION.SDK_INT >= 31 ? 33554432 : 0;
-            PendingIntent permission = PendingIntent.getBroadcast(this, action,
-                new Intent(ACTION_USB_PERMISSION), flags);
+            Intent permissionIntent = new Intent(ACTION_USB_PERMISSION).setPackage(getPackageName());
+            PendingIntent permission = PendingIntent.getBroadcast(this, action, permissionIntent, flags);
             usbManager.requestPermission(device, permission);
         } else {
             startFlash(device, action);

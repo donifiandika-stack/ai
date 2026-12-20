@@ -144,7 +144,7 @@ public class DebloatActivity extends Activity {
         listAdapter = new AppListAdapter();
         lvApps.setAdapter(listAdapter);
 
-        registerReceiver(usbReceiver, new IntentFilter(ACTION_ADB_PERMISSION));
+        UsbReceiverCompat.register(this, usbReceiver, new IntentFilter(ACTION_ADB_PERMISSION));
 
         updateFilterButtons();
 
@@ -210,7 +210,8 @@ public class DebloatActivity extends Activity {
         }
         if (!usbManager.hasPermission(device)) {
             int flags = Build.VERSION.SDK_INT >= 31 ? 33554432 : 0;
-            PendingIntent pi = PendingIntent.getBroadcast(this, 0, new Intent(ACTION_ADB_PERMISSION), flags);
+            Intent permissionIntent = new Intent(ACTION_ADB_PERMISSION).setPackage(getPackageName());
+            PendingIntent pi = PendingIntent.getBroadcast(this, 0, permissionIntent, flags);
             usbManager.requestPermission(device, pi);
         } else {
             scanPackagesThread(device);

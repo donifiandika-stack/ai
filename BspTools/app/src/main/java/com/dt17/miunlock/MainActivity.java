@@ -126,7 +126,7 @@ public class MainActivity extends Activity {
         spRegion.setAdapter(adapter);
 
         IntentFilter filter = new IntentFilter(ACTION_USB_PERMISSION);
-        registerReceiver(usbReceiver, filter);
+        UsbReceiverCompat.register(this, usbReceiver, filter);
 
         // HomeActivity owns the live license check while the tool screen is open.
         licenseManager = new LicenseManager(this);
@@ -448,7 +448,8 @@ public class MainActivity extends Activity {
 						pendingUsbAction = ACTION_FASTBOOT_FLASH;
 						pendingFlashScript = selected.scriptFile;
 						int flags = Build.VERSION.SDK_INT >= 31 ? 33554432 : 0;
-						PendingIntent pi = PendingIntent.getBroadcast(MainActivity.this, 0, new Intent(ACTION_USB_PERMISSION), flags);
+						Intent permissionIntent = new Intent(ACTION_USB_PERMISSION).setPackage(getPackageName());
+						PendingIntent pi = PendingIntent.getBroadcast(MainActivity.this, 0, permissionIntent, flags);
 						usbManager.requestPermission(device, pi);
 					} else {
 						startFlashingThread(device, selected.scriptFile);
@@ -521,7 +522,8 @@ public class MainActivity extends Activity {
         if (!usbManager.hasPermission(device)) {
             pendingUsbAction = ACTION_ADB_REBOOT;
             int flags = Build.VERSION.SDK_INT >= 31 ? 33554432 : 0;
-            PendingIntent pi = PendingIntent.getBroadcast(this, 0, new Intent(ACTION_USB_PERMISSION), flags);
+            Intent permissionIntent = new Intent(ACTION_USB_PERMISSION).setPackage(getPackageName());
+            PendingIntent pi = PendingIntent.getBroadcast(this, 0, permissionIntent, flags);
             usbManager.requestPermission(device, pi);
         } else {
             executeAdbReboot(device);
@@ -572,7 +574,8 @@ public class MainActivity extends Activity {
         if (!usbManager.hasPermission(device)) {
             pendingUsbAction = ACTION_FASTBOOT_DETECT;
             int flags = Build.VERSION.SDK_INT >= 31 ? 33554432 : 0;
-            PendingIntent pi = PendingIntent.getBroadcast(this, 0, new Intent(ACTION_USB_PERMISSION), flags);
+            Intent permissionIntent = new Intent(ACTION_USB_PERMISSION).setPackage(getPackageName());
+            PendingIntent pi = PendingIntent.getBroadcast(this, 0, permissionIntent, flags);
             usbManager.requestPermission(device, pi);
         } else {
             readDeviceFastbootInfo(device);
