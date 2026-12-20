@@ -258,7 +258,7 @@ public class AdminActivity extends Activity {
 				@Override
 				public void run() {
 					try {
-						URL url = new URL("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + BuildConfig.FIREBASE_API_KEY);
+						URL url = new URL("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + AppConfig.getFirebaseApiKey());
 						HttpURLConnection conn = (HttpURLConnection) url.openConnection();
 						conn.setRequestMethod("POST");
 						conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");

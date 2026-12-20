@@ -208,7 +208,7 @@ public class XiaomiUnlockApi {
 
     private String execUnlockRequest(String host, String path, Map<String, String> rawParams) throws Exception {
         TreeMap<String, String> sorted = new TreeMap<>(rawParams);
-        String hmacSign = signHmac(hexToBytes(BuildConfig.XIAOMI_HMAC_KEY_HEX), "POST", path, buildQueryString(sorted, false));
+        String hmacSign = signHmac(hexToBytes(AppConfig.getXiaomiHmacKeyHex()), "POST", path, buildQueryString(sorted, false));
         sorted.put("sign", hmacSign);
 
         TreeMap<String, String> encrypted = new TreeMap<>();

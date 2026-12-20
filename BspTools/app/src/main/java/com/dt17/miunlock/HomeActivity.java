@@ -108,18 +108,18 @@ public class HomeActivity extends Activity {
                 intent.putExtra("section", section);
                 startActivity(intent);
             }
-
-            private void openWhatsAppAdmin() {
-                try {
-                    String message = "Halo Admin, saya pengguna aplikasi Mi Unlock & Flash OTG.\nDevice ID: "
-                        + licenseManager.getDeviceId();
-                    String url = "https://wa.me/6285156776974?text=" + URLEncoder.encode(message, "UTF-8");
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-                } catch (Exception e) {
-                    Toast.makeText(this, "Gagal membuka WhatsApp.", Toast.LENGTH_SHORT).show();
-                }
-            }
         };
+    }
+
+    private void openWhatsAppAdmin() {
+        try {
+            String message = "Halo Admin, saya pengguna aplikasi Mi Unlock & Flash OTG.\nDevice ID: "
+                + licenseManager.getDeviceId();
+            String url = "https://wa.me/6285156776974?text=" + URLEncoder.encode(message, "UTF-8");
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (Exception e) {
+            Toast.makeText(HomeActivity.this, "Gagal membuka WhatsApp.", Toast.LENGTH_SHORT).show();
+        }
     }
 
     @Override
