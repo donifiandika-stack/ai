@@ -1,0 +1,35 @@
+apply plugin: 'com.android.application'
+
+def privateProperties = new Properties()
+def privatePropertiesFile = rootProject.file("private.properties")
+if (privatePropertiesFile.exists()) {
+    privatePropertiesFile.withInputStream { stream -> privateProperties.load(stream) }
+}
+
+def firebaseApiKey = privateProperties.getProperty("FIREBASE_API_KEY", "")
+def xiaomiHmacKeyHex = privateProperties.getProperty("XIAOMI_HMAC_KEY_HEX", "")
+
+android {
+    compileSdkVersion 21
+    buildToolsVersion "21.1.0"
+
+    defaultConfig {
+        applicationId "com.dt17.miunlock"
+        minSdkVersion 14
+        targetSdkVersion 31
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "FIREBASE_API_KEY", "\"${firebaseApiKey}\""
+        buildConfigField "String", "XIAOMI_HMAC_KEY_HEX", "\"${xiaomiHmacKeyHex}\""
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    compile fileTree(dir: 'libs', include: ['*.jar'])
+}

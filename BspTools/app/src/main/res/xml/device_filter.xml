@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Google / Standard Fastboot -->
+    <usb-device vendor-id="6353" />
+    <!-- Xiaomi -->
+    <usb-device vendor-id="10007" />
+</resources>
